@@ -16,6 +16,10 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci --ignore-scripts
+      - run: npm ci --ignore-scripts
+        working-directory: edge/zero-intake
+      - run: npm test && npm run check
+        working-directory: edge/zero-intake
       - run: npm run build
       - run: npm run check
       - run: npm run test:unit

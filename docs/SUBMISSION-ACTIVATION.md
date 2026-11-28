@@ -18,3 +18,7 @@ Server requirements: HTTPS, server-side schema and size validation, content-type
 Acceptance tests: missing/revoked consent, unknown fields, oversized body, invalid email, cross-origin request, rate limit, unavailable destination, duplicate request, stored-context consent, access-control checks, log inspection and deletion. Verify a synthetic record at the real destination, then delete it and confirm deletion. Only then enable the submission UI and relax CSP `connect-src` to the same-origin endpoint.
 
 Customer evidence belongs in a separately authenticated, tenant-authorised workflow. A lead form is not an evidence vault.
+
+## Isolated backend implementation
+
+Review source and synthetic tests are now available in [edge/zero-intake](../edge/zero-intake/README.md). Collection remains disabled; no live acceptance or activation is implied. Follow the [activation runbook](../edge/zero-intake/docs/ACTIVATION.md) before any separately authorised deployment or frontend connection.
