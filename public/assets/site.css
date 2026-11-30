@@ -15,3 +15,20 @@
 .animation-status{margin:12px 0 0;color:#e4e0d8;font-size:13px}
 .hero-evidence .visual-caption{margin-top:24px}
 @media(max-width:760px){.hero-evidence .visual-caption{grid-column:1/-1;margin-top:0}}
+
+/* A transparent, 12-second rendering of the assurance model forms the O. */
+.wordmark .wordmark-o{position:relative;display:inline-block;width:.83em;height:.9em;vertical-align:-.13em}
+.wordmark-fallback{position:absolute;left:0;top:-.06em}
+.wordmark-ring{position:absolute;inset:0;visibility:hidden;background-image:url('/assets/animation/wordmark-ring.webp');background-size:1600% 1200%;background-position:0 0;background-repeat:no-repeat}
+.wordmark-ready .wordmark-fallback{visibility:hidden}
+.wordmark-ready .wordmark-ring{visibility:visible;animation:wordmark-columns 1s steps(16) infinite,wordmark-rows 12s steps(12) infinite!important;animation-play-state:paused!important}
+.wordmark-ready.wordmark-playing .wordmark-ring{animation-play-state:running!important}
+.wordmark-o::after{z-index:1}
+.wordmark-motion-toggle{min-height:44px;margin:0;padding:0;border:0;background:transparent;color:var(--sk-text);font-size:12px;text-decoration:underline;text-underline-offset:3px}
+@keyframes wordmark-columns{from{background-position-x:0%}to{background-position-x:106.666667%}}
+@keyframes wordmark-rows{from{background-position-y:0%}to{background-position-y:109.090909%}}
+.wordmark-ring{filter:brightness(.72) saturate(1.15)}
+:root[data-theme='dark'] .wordmark-ring{filter:brightness(1.8) saturate(1.15)}
+@media(prefers-color-scheme:dark){:root:not([data-theme='light']) .wordmark-ring{filter:brightness(1.8) saturate(1.15)}}
+@media(max-width:760px){.header-inner{gap:8px}}
+@media(max-width:365px){.brand-caption{display:none}}
