@@ -27,3 +27,8 @@
 .wordmark-motion-toggle{min-height:44px;margin:0;padding:0;border:0;background:transparent;color:var(--sk-text);font-size:12px;text-decoration:underline;text-underline-offset:3px}
 @keyframes wordmark-columns{from{background-position-x:0%}to{background-position-x:106.666667%}}
 @keyframes wordmark-rows{from{background-position-y:0%}to{background-position-y:109.090909%}}
+.wordmark-ring{filter:brightness(.72) saturate(1.15)}
+:root[data-theme='dark'] .wordmark-ring{filter:brightness(1.8) saturate(1.15)}
+@media(prefers-color-scheme:dark){:root:not([data-theme='light']) .wordmark-ring{filter:brightness(1.8) saturate(1.15)}}
+@media(max-width:760px){.header-inner{gap:8px}}
+@media(max-width:365px){.brand-caption{display:none}}
