@@ -129,3 +129,16 @@ test('template stays disabled and never embeds operational approvals or destinat
   for(const [key,value] of Object.entries(settings))
     if(key.startsWith('ZERO_') && key!=='ZERO_INTAKE_ENABLED')assert.equal(value,'');
 });
+test('compliance artifacts remain fail-closed and cannot be mistaken for approval', () => {
+  const baseline=readFileSync(new URL('../docs/COMPLIANCE-BASELINE.md',import.meta.url),'utf8');
+  const register=readFileSync(new URL('../docs/PROCESSING-REGISTER.template.md',import.meta.url),'utf8');
+  for(const requirement of ['public collection remains disabled','not legal advice','Alignment is not certification',
+    'POPIA','GDPR','ISO/IEC 27001:2022','ISO/IEC 27701:2025','NIST CSF 2.0','OWASP ASVS 5.0.0','WCAG 2.2'])
+    assert.ok(baseline.includes(requirement),requirement);
+  assert.ok(baseline.includes('Prohibited without independent evidence'));
+  assert.ok(register.includes('every `TBD` item blocks production activation'));
+  for(const requirement of ['Responsible party / controller legal name','Lawful basis by jurisdiction',
+    'Cross-border transfers and mechanism','Native deletion policy/job','Breach assessment procedure','DPIA/PIA required?'])
+    assert.ok(register.includes(requirement),requirement);
+  assert.ok(!register.includes('APPROVED —'));
+});
