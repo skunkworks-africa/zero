@@ -4,6 +4,17 @@ Target: `https://zero.skunkworks.africa/`
 Source: `https://github.com/skunkworks-africa/zero`
 Requested hosting: existing Azure account (selected by the user on 28 November 2026).
 
+## Current production state
+
+- Azure Static Web App: `skunkworks-zero` in resource group `skunkworks-africa`, East US 2, Standard plan.
+- Azure hostname: `lemon-glacier-0ffa56e0f.3.azurestaticapps.net`.
+- Custom hostname: `zero.skunkworks.africa`, validated and serving with HTTPS.
+- DNS: `zero` CNAME targets the Azure hostname; the previous target was `skunkworks-africa.github.io`.
+- Production source at launch: main commit `11a20de66e839cd202d091bf5ef90ce5f2e4f097`.
+- Production publishing is performed only after the validation job succeeds on a push to `main`. The deploy job downloads and publishes the exact `zero-static-site` artifact produced by that job.
+
+The repository secret `AZURE_STATIC_WEB_APPS_API_TOKEN` must contain the scoped deployment token for `skunkworks-zero`. Never print, commit or expose this token in build artifacts.
+
 ## Verified initial state
 
 - Repository exists with admin/push access, and originally contained only README, MIT licence and CNAME.
@@ -22,7 +33,7 @@ Requested hosting: existing Azure account (selected by the user on 28 November 2
 4. Verify all routes, HTTPS, content types, 404 behaviour and security headers on the Azure hostname. Confirm no intake endpoint or analytics requests are active.
 5. Obtain the Azure-provided domain-verification record. Add it through the authoritative DNS management account, validate ownership, and replace only the `zero` CNAME with the verified Azure hostname. Keep a record of the prior CNAME for rollback.
 6. Wait for DNS and certificate issuance, then repeat route, interaction and header checks at `https://zero.skunkworks.africa`.
-7. Configure repeatable deployment from the tested repository commit using scoped credentials or a platform-supported identity. Never print deployment tokens or commit them.
+7. Repeatable deployment is configured in `.github/workflows/validate.yml`. Rotate the scoped repository secret if the Azure deployment token is regenerated.
 
 The existing CNAME file is retained for history and migration clarity. No GitHub Pages deployment workflow is included. GitHub documents restrictions on sites primarily facilitating commercial transactions: https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits.
 
@@ -35,4 +46,4 @@ Microsoft hosting guidance: https://learn.microsoft.com/en-us/azure/static-web-a
 - No live customer evidence, authentication, monitoring or payment capabilities.
 - Roll back application changes by redeploying the previous approved build. DNS rollback restores `zero` to its recorded prior CNAME only if that prior hosting is still available and appropriate; do not delete other domain records.
 
-Append the actual deployed commit, resource, hostname, DNS changes and verification results after deployment. An Azure default hostname alone is not completion of the requested custom-domain launch.
+After every production release, verify the workflow conclusion and smoke-test the custom hostname. A green deployment job is not proof that DNS, TLS or representative routes work from the public internet.
