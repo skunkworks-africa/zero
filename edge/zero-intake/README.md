@@ -73,3 +73,5 @@ Synthetic tests exercise validation, consent, routing, atomic retry/concurrency,
 - [Meta deduplication limitations](https://developers.facebook.com/documentation/ads-commerce/conversions-api/deduplicate-pixel-and-server-events)
 
 Before any deployment, review privacy, security, consent and data handling requirements against the actual destination and approved operating model.
+
+The minimum governance target is defined in the [compliance baseline](docs/COMPLIANCE-BASELINE.md). Complete and approve the [processing register template](docs/PROCESSING-REGISTER.template.md) outside the public repository before staging acceptance. These documents establish alignment targets; they do not claim legal compliance or certification.

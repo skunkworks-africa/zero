@@ -2,19 +2,23 @@
 
 This document is a runbook, not evidence that any check passed. No deployment script or production workflow is supplied. No Azure tenant, subscription, region, legal entity, hosting tier, CRM environment or owner is inferred from historical projects.
 
+Apply the [ZERO compliance baseline](COMPLIANCE-BASELINE.md) and complete the [processing register](PROCESSING-REGISTER.template.md) in the controlled governance system. Alignment to a standard is not certification, and a technical test cannot determine legal applicability or approve residual risk.
+
 ## Required release record
 
 Store approvals outside source control. Record accountable approver, date, environment, configuration version, privacy notice version and evidence location for each gate. Configuration references are attestations; code cannot verify whether an approval is genuine. Restrict configuration changes to authorised release operators.
 
 | Gate | Required evidence |
 | --- | --- |
-| `ZERO_PRIVACY_APPROVAL` | Responsible legal entity, privacy contact, processing purpose, reviewed notice/version, enquiry consent, separate context/measurement controls and contact/deletion process |
-| `ZERO_HOSTING_APPROVAL` | Verified tenant/subscription/region, data residency, approved cost/tier, supported Node/Functions runtime, same-origin proxy, HTTPS-only and private ingress controls |
+| `ZERO_PRIVACY_APPROVAL` | Approved jurisdiction assessment and processing register; responsible legal entity, privacy contact, lawful basis, reviewed notice/version, purpose/field necessity, separate context/measurement controls, rights process, processors/transfers and PIA/DPIA decision |
+| `ZERO_HOSTING_APPROVAL` | Verified tenant/subscription/region, data residency and transfer record, processor terms, approved cost/tier, supported Node/Functions runtime, same-origin proxy, HTTPS-only and private ingress controls |
 | `ZERO_ABUSE_APPROVAL` | Deployed per-client and global limits, quota, direct-backend rejection, gateway identity verification and tested 429 responses |
-| `ZERO_RETENTION_APPROVAL` | Approved retention days, operational owner, native Dataverse deletion job/policy, backup/audit handling, deletion verification, alerting and recovery procedure |
-| `ZERO_LIVE_ACCEPTANCE_APPROVAL` | Staging synthetic acceptance, routing/RBAC checks, log inspection, verified read-back then deletion at actual destination, signed report |
+| `ZERO_RETENTION_APPROVAL` | Approved retention days and rationale, operational owner, native Dataverse deletion job/policy, legal-hold and backup/audit handling, rights-request deletion, verification, alerting and recovery procedure |
+| `ZERO_LIVE_ACCEPTANCE_APPROVAL` | Signed staging report covering synthetic acceptance, routing/RBAC and negative access, log inspection, failure/retry, accessibility, read-back, expiry/deletion at the actual destination and rollback |
 
 The feature flag defaults false. Missing any gate or required setting fails closed. Use synthetic gate references only in isolated staging with a restricted synthetic-only ingress during acceptance. Never treat those as production sign-off. Changing gates/flag is rechecked on every request; operational rollback also disables the gateway route and future UI.
+
+The privacy approval record must also name the incident and individual-rights owners. Maintain jurisdiction-specific breach decision trees: POPIA requires notification as soon as reasonably possible in the circumstances, while GDPR Article 33 uses a 72-hour supervisory-authority threshold where applicable. Do not replace legal assessment with a single global timer.
 
 ## Configuration and schema
 

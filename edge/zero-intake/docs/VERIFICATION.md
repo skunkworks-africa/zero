@@ -25,6 +25,8 @@ Coverage includes missing/revoked/outdated consent, unchecked context, disallowe
 
 No Function host, APIM instance, Dataverse schema/roles, Microsoft tenant, approved hosting region/cost, deletion policy, live conversion account or real destination has been provisioned or verified. Native retention deletion and requester revocation/deletion are required operational workflows, not deployed features. `expiresAt` is not claimed as automatic deletion. The live checklist in ACTIVATION.md is pending in full.
 
+The [compliance baseline](COMPLIANCE-BASELINE.md) and [processing-register template](PROCESSING-REGISTER.template.md) define governance evidence that must exist outside source control. Their presence is not proof of applicability, legal approval, operational effectiveness, certification or production readiness.
+
 ## Selected integrations
 
 - Dataverse: reviewed available security guidance; implemented managed-identity Web API conditional create with server-side team ownership. No connector was exposed for live metadata inspection; no live CRM action attempted.

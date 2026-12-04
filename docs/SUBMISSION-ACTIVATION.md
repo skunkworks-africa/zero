@@ -4,6 +4,8 @@ Current mode: **disabled**. The UI creates a local text file after review. There
 
 Before activation, confirm the responsible legal entity, privacy contact, approved Azure region, authorised CRM/inbox, access roles, retention/deletion schedule and operational owner. Define how contact and deletion requests are handled. Update the public privacy notice to match actual processing and verify the destination with a synthetic test record.
 
+Apply the backend [compliance baseline](../edge/zero-intake/docs/COMPLIANCE-BASELINE.md) and complete its [processing register](../edge/zero-intake/docs/PROCESSING-REGISTER.template.md) in the controlled governance system. These are alignment and evidence requirements, not a claim of regulatory compliance or certification.
+
 Minimum future schema:
 
 - Contact email, bounded and validated; name optional.
